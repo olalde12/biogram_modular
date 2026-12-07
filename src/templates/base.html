@@ -28,6 +28,11 @@
 </head>
 
 <body>
+    <!-- ===== PANTALLA DE CARGA ===== -->
+     <div id="loader-wrapper">
+        <div class="loader"></div>
+    </div>
+
     <!-- ===== HEADER ===== -->
     {% if not hide_navbar %}
     <header>
@@ -52,18 +57,16 @@
 
                 <li><a href="/">Inicio</a></li>
 
-                <li><a href="/diccionario">Diccionario</a></li>
+                <li><a id="btnDiccionario" href="/diccionario">Diccionario</a></li>
 
-                <li><a href="/foro">Foro</a></li>
-
-                <li><a href="/LabMicro">Laboratorio</a></li>
+                <li><a id="btnForo" href="/foro">Foro</a></li>
 
             </ul>
 
             {% endif %}
 
             {% if usuario %}
-            <a href="/perfil" class="btn-login">
+            <a id="btnPerfil" href="/perfil" class="btn-login">
                 Perfil
             </a>
 

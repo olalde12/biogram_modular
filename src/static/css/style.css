@@ -1,33 +1,20 @@
-/* ============================= */
-/* VARIABLES */
-/* ============================= */
-
 :root{
-
     --color-principal:#39B7F3;
     --color-principal-hover:#2A9AD7;
-
     --color-secundario:#9288e3;
     --color-secundario-hover:#8E73DC;
     --color-secundario-light:#e0d6f7;
-
     --color-fondo:#FFFFFF;
     --color-tarjetas: #f5f0f6;
     --color-header:#F3F3F3;
-
     --texto:#222222;
-
     --radio:8px;
 }
-
-/* ============================= */
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
 }
-/* ============================= */
-
 body{
     font-family:Poppins,sans-serif;
     color:var(--texto);
@@ -36,7 +23,6 @@ body{
 /* ============================= */
 /* HEADER */
 /* ============================= */
-
 .navbar{
     height:95px;
     background:var(--color-header);
@@ -49,17 +35,14 @@ body{
     -webkit-font-smoothing: antialiased;
     font-weight: 400;
 }
-
 .logo img{
     width:250px;
 }
-
 .menu{
     display:flex;
     gap:40px;
     list-style:none;
 }
-
 .menu a{
     text-decoration:none;
     color:#000;
@@ -71,7 +54,6 @@ body{
 /* ============================= */
 /* INICIO */
 /* ============================= */
-
 .home{
     display: flex;
     justify-content: space-between;
@@ -123,12 +105,10 @@ body{
     font-size: 20px;
     font-weight: 700;
 }
-
 h1{
     font-size:58px;
     font-weight:700;
 }
-
 h2{
     font-size:36px;
     font-weight:400;
@@ -137,7 +117,6 @@ h2{
 /* ============================= */
 /* BOTONES */
 /* ============================= */
-
 .btn{
     width:340px;
     height:60px;
@@ -153,7 +132,6 @@ h2{
     background: var(--color-principal);
     color:white;
 }
-
 .btn-principal:hover{
     background: var(--color-principal-hover);
     transform: translateY(-3px);
@@ -174,9 +152,137 @@ h2{
     transform:translateY(-2px);
     box-shadow:0px 8px 20px rgba(166,138,239,.35);
 }
-
 .app-layout{ 
     display: flex;
     min-height: calc(100vh - 95px);
     width: 100%;
+}
+
+/* ============================= */
+/* PANTALLA DE CARGA */
+/* ============================= */
+#loader-wrapper{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /*background: #fff;*/
+    background: rgba(255, 255, 255, 0.8); /* Fondo blanco con opacidad */
+    z-index: 999999; /* Asegura que la pantalla de carga esté por encima de todo el contenido */
+    display: none; /* Oculto por defecto */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+/*Animacion del circulo girando*/
+.loader{
+    width: 50px;
+    height: 50px;
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid #3498db;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin{
+    0%{ transform: rotate(0deg); }
+    100%{ transform: rotate(360deg); }
+}
+.loader-hidden{
+    opacity: 0;
+    visibility: hidden;
+}
+
+#notificacionesGenerales {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    z-index: 99999;
+    width: 350px;
+    max-width: calc(100% - 30px);
+}
+
+
+.foro-notificaciones {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 12000;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: min(360px, calc(100vw - 32px));
+    pointer-events: none;
+}
+
+.foro-notificacion {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 18px;
+    border: 1px solid #d9edf6;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 12px 35px rgba(42, 93, 117, 0.16);
+    font-family: 'Poppins', sans-serif;
+    pointer-events: auto;
+    animation: aparecerNotificacion 0.3s ease both;
+}
+
+.foro-notificacion-icono {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #e4f8f5;
+    color: #35aa98;
+    font-size: 16px;
+}
+
+.foro-notificacion-contenido {
+    flex: 1;
+    min-width: 0;
+}
+
+.foro-notificacion-contenido strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #30495c;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.foro-notificacion-contenido p {
+    margin: 0;
+    color: #758897;
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.foro-notificacion-cerrar {
+    padding: 2px;
+    border: none;
+    background: transparent;
+    color: #91a1ac;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.foro-notificacion-cerrar:hover {
+    color: #299dce;
+}
+
+.foro-notificacion.error .foro-notificacion-icono {
+    background: #fff0f2;
+    color: #d96d8e;
+}
+
+.foro-notificacion.info .foro-notificacion-icono {
+    background: #eaf7ff;
+    color: #299dce;
 }

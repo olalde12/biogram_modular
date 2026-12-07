@@ -1,5 +1,5 @@
-import os
-from fastapi import FastAPI
+import os, time
+from fastapi import FastAPI, HTTPException
 from src.core.config import settings
 from src.api.routes import microorganismos, usuarios, publicaciones, comentarios, cuestionarios, resultado_cuest, pruebas, resultados, medios, buscador
 import src.models  
@@ -14,6 +14,15 @@ from starlette.middleware.sessions import SessionMiddleware
 
 # Crea la instancia principal de la app 
 app = FastAPI(title=settings.PROJECT_NAME, version=settings.PROJECT_VERSION)
+@app.middleware("http")
+async def verificar_sesion(request: Request, call_next):
+    expira_en = request.session.get("expira_en")
+    if expira_en is not None and time.time() >= expira_en:
+        request.session.clear()
+    elif request.session and expira_en is None:
+        request.session.clear()
+    response = await call_next(request)
+    return response
 app.mount("/static", StaticFiles(directory="src/static"), name="static")
 templates = Jinja2Templates(directory="src/templates")
 
@@ -61,6 +70,24 @@ async def buscarbacteria(request: Request, db: Session = Depends(get_db)):
             "app_mode": True
         }
     )
+
+@app.get("/escaner")
+async def escaner(request: Request, db: Session = Depends(get_db)):
+    usuario = None
+    id_usuario = request.session.get("id_usuario")
+
+    if id_usuario:
+        usuario = usuario_crud.get_usuario_by_id(db, id_usuario)
+
+    return templates.TemplateResponse(
+        "escaner.html",
+        {
+            "request": request,
+            "usuario": usuario,
+            "app_mode": True
+        }
+    )
+
 @app.get("/login")
 def login(request: Request):
     return templates.TemplateResponse(
@@ -147,10 +174,41 @@ async def foro(request: Request, db: Session = Depends(get_db)):
         }
     )
 
+@app.get("/historial", response_class=HTMLResponse)
+async def historial(request: Request, db: Session = Depends(get_db)):
+
+    id_usuario = request.session.get("id_usuario")
+
+    if not id_usuario:
+        raise HTTPException(
+            status_code=401,
+            detail="Necesitas iniciar sesión para consultar tu historial."
+        )
+
+    usuario = usuario_crud.get_usuario_by_id(db, id_usuario)
+
+    if not usuario or usuario.estado is False:
+        request.session.clear()
+        raise HTTPException(
+            status_code=401,
+            detail="Tu sesión no es válida. Inicia sesión para continuar."
+        )
+
+    return templates.TemplateResponse(
+        "historial.html",
+        {
+            "request": request,
+            "usuario": usuario,
+            "app_mode": True
+        }
+    )
+
 app.add_middleware(
     SessionMiddleware,
     secret_key = os.getenv("SECRET_KEY"),
-    max_age = 60 * 60 * 24 * 30
+    session_cookie="biogram_session",
+    max_age = 60 * 60 * 24 * 30,
+    same_site="lax"
 )
 
 # Rutas del Swagger del FastAPI para hacer peticiones a la base de datos
