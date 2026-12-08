@@ -10,7 +10,7 @@
 <div id="pantallaCargaIdentificacion">
     <h1>Identificación bacteriana</h1>
 </div>
-<!--Todo el contenido de la pagina-->
+
 <main id="contenidoIdentificacion">
     <div class="identificacion-container">
         <!--Barra de progreso-->
@@ -101,12 +101,10 @@
                 <h3 id="otros_texto">Otras posibilidades</h3>
                 <div id="otrosResultados"></div>
             </div>
-            <button id="btnNuevaIdentificacion">
-                Nueva Identificación
-            </button>
-            <button id="btnRevisarRespuestas">
-                Revisar respuestas ingresadas
-            </button>
+            <div class="contenedor-botones-resultados">
+                <button id="btnNuevaIdentificacion">Nueva Identificación</button>
+                <button id="btnRevisarRespuestas">Revisar respuestas ingresadas</button>
+            </div>
         </section>
     </div>
     <div id="diccionarioModal" class="diccionario-modal">
@@ -131,7 +129,6 @@
 
 </main>
 
-<!-- AVISO PARA USUARIOS SIN SESIÓN -->
 <div id="modalSesion" class="modal-sesion">
     <div class="modal-sesion-contenido">
 

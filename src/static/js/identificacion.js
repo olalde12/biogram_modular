@@ -1,6 +1,4 @@
-// ================================
-// NAVEGACIÓN
-// ================================
+// Navegación
 document.querySelectorAll(".btn-principal").forEach((boton) => {
     boton.addEventListener("click", () => {
         if (boton.dataset.url) {
@@ -9,9 +7,7 @@ document.querySelectorAll(".btn-principal").forEach((boton) => {
     });
 });
 
-// ================================
-// SIDEBAR
-// ================================
+// Sidebar
 const menuToggle = document.getElementById("menuToggle");
 const sidebar = document.getElementById("sidebar");
 
@@ -21,9 +17,7 @@ if (menuToggle && sidebar) {
     });
 }
 
-// ================================
-// DATOS DE LA API
-// ================================
+// Datos de la API
 const API_URL = "http://127.0.0.1:8000";
 
 let pruebas = [];
@@ -42,14 +36,11 @@ const btnAtras = document.getElementById("btnAtras");
 const btnDiccionario = document.querySelector(".dictionary-btn");
 const diccionarioModal = document.getElementById("diccionarioModal");
 const cerrarDiccionario = document.getElementById("cerrarDiccionario");
-
+const btnRevisarRespuestas = document.getElementById("btnRevisarRespuestas");
 const diccionarioTitulo = document.getElementById("diccionarioTitulo");
 const diccionarioDefinicion = document.getElementById("diccionarioDefinicion");
 const diccionarioInterpretacion = document.getElementById("diccionarioInterpretacion");
 
-// ================================
-// CARGAR PRUEBAS
-// ================================
 async function cargarPruebas() {
     const response = await fetch(`${API_URL}/pruebas/`);
 
@@ -64,9 +55,6 @@ async function cargarPruebas() {
     console.log("Pruebas cargadas:", pruebas);
 }
 
-// ================================
-// CARGAR MICROORGANISMOS
-// ================================
 async function cargarMicroorganismos() {
     const response = await fetch(`${API_URL}/microorganismos/`);
 
@@ -81,9 +69,6 @@ async function cargarMicroorganismos() {
     console.log("Microorganismos cargados:", microorganismos);
 }
 
-// ================================
-// CREAR PREGUNTA DE GRAM
-// ================================
 function crearPruebaGram() {
     return {
         id_prueba: "gram",
@@ -192,9 +177,7 @@ async function cargarIdentificacionEditar() {
     }
 }
 
-// ================================
-// PANTALLA DEL CUESTIONARIO
-// ================================
+// Pantalla del cuestionario
 function actualizarPantalla() {
     if (!pruebas.length) {
         return;
@@ -205,9 +188,7 @@ function actualizarPantalla() {
     actualizarBotones();
 }
 
-// ================================
-// MOSTRAR PRUEBA ACTUAL
-// ================================
+// Mostrar prueba actual
 function mostrarPrueba() {
     const prueba = pruebas[pasoActual];
 
@@ -312,9 +293,7 @@ function mostrarPrueba() {
     }
 }
 
-// ================================
-// OBTENER ID DE UNA OPCIÓN
-// ================================
+// Obtener id de una opcion
 function obtenerIdOpcion(opcion) {
     return (
         opcion.id_opcion ??
@@ -323,9 +302,7 @@ function obtenerIdOpcion(opcion) {
     );
 }
 
-// ================================
-// ACTUALIZAR PROGRESO
-// ================================
+// Actualizar progreso
 function actualizarProgreso() {
     const paso = document.getElementById("pasoActual");
     const total = document.getElementById("totalPasos");
@@ -347,18 +324,14 @@ function actualizarProgreso() {
     }
 }
 
-// ================================
-// ACTUALIZAR BOTONES
-// ================================
+// Actualizar botones
 function actualizarBotones() {
     if (btnAtras) {
         btnAtras.disabled = pasoActual === 0;
     }
 }
 
-// ================================
-// OBTENER SIGUIENTE PRUEBA
-// ================================
+// Obtener siguiente prueba
 function obtenerSiguientePrueba() {
     if (pasoActual < pruebas.length - 1) {
         return pasoActual + 1;
@@ -366,11 +339,6 @@ function obtenerSiguientePrueba() {
 
     return null;
 }
-
-// ================================
-// COMPARAR RESPUESTAS
-// ================================
-
 
 function calcularCoincidencias(listaMicroorganismos) {
     const totalRespuestas = respuestas.length;
@@ -545,9 +513,7 @@ function calcularCoincidencias(listaMicroorganismos) {
 }
 
 
-// ================================
-// NORMALIZAR TEXTO
-// ================================
+// Normalizar texto
 function normalizarTexto(valor) {
     return String(valor ?? "")
         .trim()
@@ -556,10 +522,7 @@ function normalizarTexto(valor) {
         .replace(/[\u0300-\u036f]/g, "");
 }
 
-// ================================
-// MOSTRAR RESULTADOS
-// ================================
-
+// Mostrar resultados
 function mostrarResultados(resultados) {
     const tarjetaCuestionario = document.querySelector(".card");
 
@@ -690,9 +653,7 @@ function mostrarResultados(resultados) {
     }
 }
 
-// ================================
-// MOSTRAR CUANDO NO HAY COINCIDENCIAS
-// ================================
+// Mostrar cuando no hay coincidencias
 function mostrarSinCoincidencias() {
     const tarjetaCuestionario = document.querySelector(".card");
 
@@ -737,9 +698,7 @@ function mostrarSinCoincidencias() {
     }
 }
 
-// ======================================
-// MOSTRAR ESTADO DEL GUARDADO
-// ======================================
+// Mostrar estado del guardado
 function mostrarEstadoGuardado(mensaje, tipo = "info") {
     const pantallaResultados = document.getElementById("resultadoIdentificacion");
 
@@ -770,9 +729,7 @@ function mostrarEstadoGuardado(mensaje, tipo = "info") {
     estado.classList.add(tipo);
 }
 
-// ======================================
-// MODAL PARA USUARIOS SIN SESIÓN
-// ======================================
+// Modal para inicio de sesión
 const modalSesion = document.getElementById("modalSesion");
 const cerrarModalSesion = document.getElementById("cerrarModalSesion");
 function mostrarModalSesion() {
@@ -799,9 +756,7 @@ if (modalSesion) {
     });
 }
 
-// ======================================
-// GUARDAR IDENTIFICACIÓN EN EL HISTORIAL
-// ======================================
+// Guardar cuestionario en el historial
 async function guardarIdentificacion(resultados) {
     // Evitar envíos duplicados
     if (guardandoIdentificacion || identificacionIntentada) {
@@ -916,9 +871,6 @@ async function guardarIdentificacion(resultados) {
     }
 }
 
-// ================================
-// BOTÓN CONTINUAR
-// ================================
 if (btnContinuar) {
     btnContinuar.addEventListener("click", () => {
         // Comprobar que exista una respuesta seleccionada
@@ -978,9 +930,6 @@ if (btnContinuar) {
     });
 }
 
-// ================================
-// BOTÓN ATRÁS
-// ================================
 if (btnAtras) {
     btnAtras.addEventListener("click", () => {
         if (pasoActual > 0) {
@@ -990,9 +939,28 @@ if (btnAtras) {
     });
 }
 
-// ================================
-// DICCIONARIO
-// ================================
+if (btnRevisarRespuestas) {
+    btnRevisarRespuestas.addEventListener("click", () => {
+        const pantallaResultados = document.getElementById("resultadoIdentificacion");
+        const tarjetaCuestionario = document.querySelector(".card");
+
+        // Ocultar los resultados
+        if (pantallaResultados) {
+            pantallaResultados.style.display = "none";
+        }
+
+        // Mostrar nuevamente el cuestionario
+        if (tarjetaCuestionario) {
+            tarjetaCuestionario.style.display = "block";
+        }
+
+        pasoActual = pruebas.length - 1;
+        respuestaSeleccionada = null;
+        actualizarPantalla();
+    });
+}
+
+// Diccionario
 if (btnDiccionario) {
     btnDiccionario.addEventListener("click", () => {
         const prueba = pruebas[pasoActual];
@@ -1021,18 +989,14 @@ if (btnDiccionario) {
     });
 }
 
-// ================================
-// CERRAR DICCIONARIO
-// ================================
+// Cerrar diccionario
 if (cerrarDiccionario && diccionarioModal) {
     cerrarDiccionario.addEventListener("click", () => {
         diccionarioModal.classList.remove("abierto");
     });
 }
 
-// ================================
-// NUEVA IDENTIFICACIÓN
-// ================================
+// Nueva identificación
 const btnNuevaIdentificacion = document.getElementById(
     "btnNuevaIdentificacion"
 );
@@ -1070,9 +1034,7 @@ if (btnNuevaIdentificacion) {
     });
 }
 
-// ================================
-// INICIAR IDENTIFICACIÓN
-// ================================
+// Iniciar identificación
 async function iniciarIdentificacion() {
     const pantallaCarga = document.getElementById(
         "pantallaCargaIdentificacion"
@@ -1083,15 +1045,11 @@ async function iniciarIdentificacion() {
     );
 
     try {
-        // Cargar pruebas y microorganismos al mismo tiempo
         await Promise.all([
             cargarPruebas(),
             cargarMicroorganismos()
         ]);
 
-        // Agregar Gram al principio porque se obtiene
-        // del campo microorganismo.gram.
-        // Orden personalizado de las pruebas
     const ordenPruebas = [
         "KIA (Kliger Iron Agar)",
         "Glucosa",

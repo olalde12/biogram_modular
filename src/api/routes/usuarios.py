@@ -119,22 +119,13 @@ def logout(request: Request):
     return RedirectResponse(url="/", status_code=303)
 
 @router.post("/tutorial-visto")
-def marcar_tutorial_visto(
-    request: Request,
-    db: Session = Depends(get_db)
-):
+def marcar_tutorial_visto(request: Request, db: Session = Depends(get_db)):
     id_usuario = request.session.get("id_usuario")
-
     if not id_usuario:
         raise HTTPException(status_code=401, detail="No autenticado")
-
     usuario = usuario_crud.get_usuario_by_id(db, id_usuario)
-
     if not usuario or usuario.estado is False:
         raise HTTPException(status_code=404, detail="Usuario no encontrado")
-
     usuario.tutorial_visto = True
-
     db.commit()
-
     return {"message": "Tutorial marcado como visto"}

@@ -901,8 +901,18 @@ if (formComentario) {
 
         const idPublicacion = obtenerId(tarjetaActual);
 
+        const idUsuario = document.querySelector(".foro-pagina")?.dataset.usuario;
+
+        if (!idUsuario || idUsuario === "None" || idUsuario === "null") {
+            mostrarNotificacion(
+                "Para comentar necesitas iniciar sesión o crear una cuenta en BIOGRAM.",
+                "info",
+                "¡Inicia sesión!"
+            );
+            return;
+        }
+
         try {
-            mostrarLoader();
             const respuesta = await fetch(
                 "http://127.0.0.1:8000/comentarios/create/",
                 {
@@ -913,7 +923,7 @@ if (formComentario) {
                     credentials: "include",
                     body: JSON.stringify({
                         id_publicacion: Number(idPublicacion),
-                        id_usuario: Number(document.querySelector(".foro-pagina")?.dataset.usuario),
+                        id_usuario: Number(idUsuario),
                         contenido: texto
                     })
                 }
@@ -965,8 +975,6 @@ if (formComentario) {
 
         } catch (error) {
             console.error("Error al publicar comentario:", error);
-        } finally {
-            ocultarLoader();
         }
     });
 } 
@@ -1401,15 +1409,26 @@ if (!Number.isInteger(idUsuario) || idUsuario <= 0) {
             nuevaPublicacion(tituloPregunta.value, categoriaPregunta.value, descripcionPregunta.value);
         });
     }
+
     // Hacer POST a la base de datos
     async function nuevaPublicacion(titulo, categoria, descripcion) {
+        const idUsuario = document.querySelector(".foro-pagina")?.dataset.usuario;
+        
+        if (!idUsuario || idUsuario === "None" || idUsuario === "null") {
+            mostrarNotificacion(
+                "Para comentar necesitas iniciar sesión o crear una cuenta en BIOGRAM.",
+                "info",
+                "¡Inicia sesión!"
+            );
+            return;
+        }
+
         try {
             const data = {
                 titulo: titulo,
                 contenido: descripcion,
                 categoria: categoria
             };
-            mostrarLoader();
             const response = await fetch("http://127.0.0.1:8000/publicaciones/create", {
                 method: "POST", 
                 headers: {
@@ -1460,8 +1479,6 @@ if (!Number.isInteger(idUsuario) || idUsuario <= 0) {
             }
         } catch (error) {
             console.error("Error creando la publicación:", error);
-        } finally {
-            ocultarLoader();
         }
     }
 });

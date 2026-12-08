@@ -55,35 +55,26 @@ Inicio
 
 {% if mostrar_tutorial %}
 <div id="tutorialOverlay" class="tutorial-overlay"></div>
-
-<div id="tutorialTarjeta" class="tutorial-tarjeta">
-
-    <div class="tutorial-flecha"></div>
-
-    <div class="tutorial-encabezado">
-        <span id="tutorialPaso">PASO 1 DE 4</span>
-        <button id="tutorialOmitir" type="button">Omitir</button>
-    </div>
-
-    <h3 id="tutorialTitulo"></h3>
-
-    <p id="tutorialDescripcion"></p>
-
-    <div class="tutorial-progreso">
-        <div id="tutorialBarra"></div>
-    </div>
-
-    <div class="tutorial-acciones">
-        <button id="tutorialAnterior" type="button">←</button>
-
-        <button id="tutorialSiguiente" type="button">→</button>
-    </div>
-
-</div> 
+    <div id="tutorialTarjeta" class="tutorial-tarjeta">
+        <div class="tutorial-flecha"></div>
+        <div class="tutorial-encabezado">
+            <span id="tutorialPaso">PASO 1 DE 4</span>
+            <button id="tutorialOmitir" type="button">Omitir</button>
+        </div>
+        <h3 id="tutorialTitulo"></h3>
+        <p id="tutorialDescripcion"></p>
+        <div class="tutorial-progreso">
+            <div id="tutorialBarra"></div>
+        </div>
+        <div class="tutorial-acciones">
+            <button id="tutorialAnterior" type="button">←</button>
+            <button id="tutorialSiguiente" type="button">→</button>
+        </div>
+    </div> 
 {% endif %}
 
 {% if mostrar_tutorial %}
-<script src="{{ url_for('static', path='js/tutorial.js') }}" defer></script>
+    <script src="{{ url_for('static', path='js/tutorial.js') }}" defer></script>
 {% endif %}
 
 {% endblock %}
