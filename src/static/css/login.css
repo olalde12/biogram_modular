@@ -173,7 +173,7 @@ body {
     padding: 0.5rem;
 }
 /*errores*/
-.error {
+.error, #error {
     position: absolute;
     top: 110%;
     left: 0;

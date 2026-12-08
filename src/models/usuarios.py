@@ -14,6 +14,7 @@ class Usuarios(Base):
     correo_hmac = Column(String(64), nullable=False)
     contraseña = Column(String)
     avatar = Column(String)
+    tutorial_visto = Column(Boolean, default=False, nullable=False)
     fecha_registro = Column(Date, server_default=func.current_date())
     estado = Column(Boolean, default=True)
 

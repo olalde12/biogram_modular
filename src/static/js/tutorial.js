@@ -58,41 +58,52 @@ document.addEventListener("DOMContentLoaded", () => {
     let actual = 0;
     let elementoActual = null;
 
-    function posicionar() {
+    
+function posicionar() {
 
-        const rect = elementoActual.getBoundingClientRect();
+    const rect = elementoActual.getBoundingClientRect();
 
-        if (window.innerWidth <= 600) {
-            tarjeta.style.top = "auto";
-            tarjeta.style.left = "16px";
-            flecha.style.display = "none";
-            return;
-        }
-
-        flecha.style.display = "block";
-
-        const ancho = tarjeta.offsetWidth;
-        const alto = tarjeta.offsetHeight;
-
-        let izquierda = rect.left + rect.width / 2 - ancho / 2;
-
-        izquierda = Math.max(
-            16,
-            Math.min(izquierda, window.innerWidth - ancho - 16)
-        );
-
-        tarjeta.style.left = `${izquierda}px`;
-
-        const espacioAbajo = window.innerHeight - rect.bottom;
-
-        if (espacioAbajo >= alto + 25) {
-            tarjeta.style.top = `${rect.bottom + 18}px`;
-            flecha.className = "tutorial-flecha arriba";
-        } else {
-            tarjeta.style.top = `${Math.max(16, rect.top - alto - 18)}px`;
-            flecha.className = "tutorial-flecha abajo";
-        }
+    if (window.innerWidth <= 600) {
+        tarjeta.style.top = "auto";
+        tarjeta.style.left = "16px";
+        flecha.style.display = "none";
+        return;
     }
+
+    flecha.style.display = "block";
+
+    const ancho = tarjeta.offsetWidth;
+    const alto = tarjeta.offsetHeight;
+
+    let izquierda = rect.left + rect.width / 2 - ancho / 2;
+
+    izquierda = Math.max(
+        16,
+        Math.min(izquierda, window.innerWidth - ancho - 16)
+    );
+
+    tarjeta.style.left = `${izquierda}px`;
+
+    // Centrar la flecha respecto al elemento seleccionado
+    const centroElemento = rect.left + rect.width / 2;
+    const posicionFlecha = centroElemento - izquierda;
+
+    flecha.style.left = `${Math.max(
+        18,
+        Math.min(posicionFlecha, ancho - 18)
+    )}px`;
+
+    const flechaDebajo = actual <= 2;
+
+    if (flechaDebajo) {
+        tarjeta.style.top = `${rect.bottom + 18}px`;
+        flecha.className = "tutorial-flecha arriba";
+    } else {
+        tarjeta.style.top = `${Math.max(16, rect.top - alto - 18)}px`;
+        flecha.className = "tutorial-flecha abajo";
+    }
+}
+
 
     function mostrarPaso(indice) {
 
@@ -109,7 +120,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!elementoActual) return;
 
         elementoActual.scrollIntoView({
-            behavior: "smooth",
+            behavior: "instant",
             block: "center"
         });
 
@@ -128,21 +139,35 @@ document.addEventListener("DOMContentLoaded", () => {
         siguiente.textContent =
             actual === pasos.length - 1
                 ? "Finalizar"
-                : "Siguiente →";
+                : "→";
 
         setTimeout(() => {
             elementoActual.classList.add("tour-resaltado");
             posicionar();
-        }, 350);
+        });
     }
 
-    function cerrar() {
-        if (elementoActual) {
-            elementoActual.classList.remove("tour-resaltado");
+    async function cerrar() {
+        try {
+        const response = await fetch("/usuarios/tutorial-visto", {
+            method: "POST",
+            credentials: "same-origin"
+        });
+
+        if (!response.ok) {
+            console.error("No se pudo guardar el estado del tutorial");
         }
 
-        overlay.remove();
-        tarjeta.remove();
+    } catch (error) {
+        console.error("Error al guardar el tutorial:", error);
+    }
+
+    if (elementoActual) {
+        elementoActual.classList.remove("tour-resaltado");
+    }
+
+    overlay.remove();
+    tarjeta.remove();
     }
 
     siguiente.addEventListener("click", () => {

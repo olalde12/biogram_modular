@@ -53,8 +53,7 @@ Inicio
 
 </section>
 
-
-<!-- DEMOSTRACIÓN DEL TUTORIAL 
+{% if mostrar_tutorial %}
 <div id="tutorialOverlay" class="tutorial-overlay"></div>
 
 <div id="tutorialTarjeta" class="tutorial-tarjeta">
@@ -75,18 +74,16 @@ Inicio
     </div>
 
     <div class="tutorial-acciones">
-        <button id="tutorialAnterior" type="button">
-            Anterior
-        </button>
+        <button id="tutorialAnterior" type="button">←</button>
 
-        <button id="tutorialSiguiente" type="button">
-            Siguiente →
-        </button>
+        <button id="tutorialSiguiente" type="button">→</button>
     </div>
 
-</div> -->
+</div> 
+{% endif %}
 
+{% if mostrar_tutorial %}
 <script src="{{ url_for('static', path='js/tutorial.js') }}" defer></script>
-
+{% endif %}
 
 {% endblock %}

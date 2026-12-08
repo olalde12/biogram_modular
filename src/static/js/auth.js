@@ -7,12 +7,12 @@ const contrasena = document.getElementById("login-password");
 // Escondemos los mensajes de error cuando el usuario lo modifique
 correo.addEventListener("input", () => {
     if (correo.value.trim() !== ultimoCorreoError) {
-        document.getElementById("error_correo").style.display = "none";
+        document.getElementById("error").style.display = "none";
     }
 });
 contrasena.addEventListener("input", () => {
     if (contrasena.value.trim() !== ultimaContrasenaError) {
-        document.getElementById("error_password").style.display = "none";
+        document.getElementById("error").style.display = "none";
     }
 });
 
@@ -26,6 +26,7 @@ getUser.addEventListener("submit", async (event) => {
             headers: {
                 "Content-Type": "application/json",
             },
+            credentials: "include", 
             body: JSON.stringify({
                 correo: correo.value, 
                 contraseña: contrasena.value,
@@ -35,14 +36,11 @@ getUser.addEventListener("submit", async (event) => {
         // Validamos que el correo exista y la contraseña sea la correspondiente
         if (response.ok) {
             window.location.href = "/";
-        } else if (response.status === 404) {
-            ultimoCorreoError = correo.value;
-            document.getElementById("error_correo").innerText = "Ese correo no es válido";
-            document.getElementById("error_correo").style.display = 'block';
         } else if (response.status === 401) {
+            ultimoCorreoError = correo.value.trim();
             ultimaContrasenaError = contrasena.value;
-            document.getElementById("error_password").innerText = "Contraseña incorrecta";
-            document.getElementById("error_password").style.display = 'block';
+            document.getElementById("error").innerText = "Credenciales incorrectas";
+            document.getElementById("error").style.display = 'block';
         }
     } catch (error) {
         console.error("Error al encontrar usuario:", error);

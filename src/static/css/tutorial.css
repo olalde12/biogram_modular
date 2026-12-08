@@ -1,121 +1,181 @@
 
+/* ============================= */
+/* TUTORIAL BIOGRAM */
+/* ============================= */
+
 .tutorial-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,.65);
+    background: rgba(25, 35, 48, .62);
     z-index: 9998;
+    backdrop-filter: blur(1.5px);
 }
 
 .tour-resaltado {
     position: relative !important;
     z-index: 9999 !important;
-    outline: 4px solid #b49a63 !important;
+    outline: 3px solid var(--color-principal) !important;
     outline-offset: 5px;
-    border-radius: 8px;
+    border-radius: 10px;
+    box-shadow: 0 0 18px rgba(57, 183, 243, .35);
 }
 
+/* Tarjeta flotante */
 .tutorial-tarjeta {
     position: fixed;
     z-index: 10000;
-    width: 340px;
+    width: 350px;
     max-width: calc(100vw - 32px);
     padding: 22px;
-    background: #f5f4f0;
-    border-radius: 16px;
-    box-shadow: 0 12px 40px rgba(0,0,0,.3);
+    background: #ffffff;
+    border: 1px solid #e5edf4;
+    border-radius: 18px;
+    box-shadow: 0 15px 45px rgba(30, 70, 100, .22);
     font-family: 'Poppins', sans-serif;
-    color: #17201e;
+    color: var(--texto);
+    animation: tutorialAparecer .25s ease;
 }
 
+@keyframes tutorialAparecer {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Flecha */
 .tutorial-flecha {
     position: absolute;
-    width: 17px;
-    height: 17px;
-    background: #f5f4f0;
+    width: 16px;
+    height: 16px;
+    background: #ffffff;
+    border-left: 1px solid #e5edf4;
+    border-top: 1px solid #e5edf4;
     transform: rotate(45deg);
-    left: 35px;
+    left: 50%;
+    margin-left: -8px;
 }
 
 .tutorial-flecha.arriba {
-    top: -8px;
+    top: -9px;
 }
 
 .tutorial-flecha.abajo {
-    bottom: -8px;
+    bottom: -9px;
+    transform: rotate(225deg);
 }
 
+/* Encabezado */
 .tutorial-encabezado {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 15px;
+    margin-bottom: 13px;
 }
 
 .tutorial-encabezado span {
-    color: #b49a63;
-    font-size: 12px;
+    color: var(--color-secundario);
+    font-size: 11px;
     font-weight: 700;
+    letter-spacing: .5px;
 }
 
 #tutorialOmitir {
-    background: none;
+    background: #f5f0fa;
     border: none;
-    color: #686d6a;
+    color: #8277c9;
+    padding: 6px 12px;
+    border-radius: 7px;
     cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    transition: .2s;
 }
 
+#tutorialOmitir:hover {
+    background: var(--color-secundario-light);
+}
+
+/* Texto */
 .tutorial-tarjeta h3 {
-    color: #1d3b36;
-    font-size: 19px;
-    margin-bottom: 10px;
+    color: #30495c;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
 }
 
 .tutorial-tarjeta p {
-    color: #4b5552;
-    font-size: 13px;
-    line-height: 1.7;
+    color: #758897;
+    font-size: 12px;
+    line-height: 1.8;
 }
 
+/* Progreso */
 .tutorial-progreso {
     height: 5px;
-    background: #deddd7;
+    background: #edf1f5;
     border-radius: 10px;
     overflow: hidden;
-    margin: 18px 0;
+    margin: 19px 0;
 }
 
 #tutorialBarra {
     height: 100%;
     width: 25%;
-    background: #b49a63;
+    background: linear-gradient(
+        90deg,
+        var(--color-principal),
+        var(--color-secundario)
+    );
+    border-radius: 10px;
     transition: width .3s ease;
 }
 
+/* Botones */
 .tutorial-acciones {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     gap: 10px;
 }
 
 .tutorial-acciones button {
-    padding: 10px 17px;
-    border-radius: 8px;
+    padding: 9px 16px;
+    border-radius: 9px;
     cursor: pointer;
     font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    transition: .25s;
 }
 
 #tutorialAnterior {
-    background: transparent;
-    border: 1px solid #1d3b36;
-    color: #1d3b36;
+    background: white;
+    border: 1px solid #dce5ec;
+    color: #758897;
+}
+
+#tutorialAnterior:hover {
+    background: #f3f7fa;
 }
 
 #tutorialSiguiente {
-    background: #1d3b36;
-    border: 1px solid #1d3b36;
+    background: var(--color-principal);
+    border: 1px solid var(--color-principal);
     color: white;
 }
 
+#tutorialSiguiente:hover {
+    background: var(--color-principal-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(57, 183, 243, .25);
+}
+
+/* Móviles */
 @media(max-width:600px) {
     .tutorial-tarjeta {
         left: 16px !important;

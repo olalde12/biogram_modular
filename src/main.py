@@ -7,7 +7,7 @@ from src.crud import usuario as usuario_crud
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from fastapi import Request, Depends
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.responses import HTMLResponse, RedirectResponse, FileResponse
 from sqlalchemy.orm import Session
 from src.api.deps import get_db
 from starlette.middleware.sessions import SessionMiddleware
@@ -26,17 +26,25 @@ async def verificar_sesion(request: Request, call_next):
 app.mount("/static", StaticFiles(directory="src/static"), name="static")
 templates = Jinja2Templates(directory="src/templates")
 
+@app.get("/favicon.ico", include_in_schema=False)
+async def favicon():
+    return FileResponse("src/static/img/logoPNG.png")
+
 @app.get("/")
 async def inicio(request: Request, db: Session = Depends(get_db)):
     usuario = None
+    mostrar_tutorial = False
     id_usuario = request.session.get("id_usuario")
     if id_usuario:
         usuario = usuario_crud.get_usuario_by_id(db, id_usuario)
+        if usuario and usuario.estado is not False:
+            mostrar_tutorial = not usuario.tutorial_visto
     return templates.TemplateResponse(
         "index.html", 
         {
             "request": request,
             "usuario": usuario,
+            "mostrar_tutorial": mostrar_tutorial,
             "app_mode": False
         }
     )
