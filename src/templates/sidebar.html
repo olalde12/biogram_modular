@@ -19,11 +19,6 @@
             <span>Inicio</span>
         </a>
 
-        <a href="/identificacion" class="sidebar-item">
-            <i class="fa-solid fa-bacteria"></i>
-            <span>Identificación</span>
-        </a>
-
         <a href="/diccionario" class="sidebar-item">
             <i class="fa-solid fa-book-medical"></i>
             <span>Diccionario</span>
@@ -34,6 +29,27 @@
             <span>Foro</span>
         </a>
 
+        <a href="/identificacion" class="sidebar-item">
+            <i class="fa-solid fa-bacteria"></i>
+            <span>Identificación</span>
+        </a>
+
+        {% if usuario %}
+        <a href="/historial" class="sidebar-item">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <span>Historial</span>
+        </a>
+        {% endif %}
+
+        <a href="/buscarbacteria" class="sidebar-item">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <span>Buscador de bacterias</span>
+        </a>
+
+        <a href="/escaner" class="sidebar-item">
+            <i class="fa-solid fa-microscope"></i>
+            <span>Escaner</span>
+        </a>
 
         {% if usuario %}
 

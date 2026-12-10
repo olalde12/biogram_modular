@@ -54,6 +54,7 @@
     max-width: 900px;
     margin: 0 auto;
     padding-top: 25px;
+    margin-top: 95px;
 }
 
 .buscador-contenedor i {
@@ -258,18 +259,15 @@
     text-align: left;
     padding: 12px 15px;
     margin-bottom: 6px;
-
     background: #fff;
     border: 1px solid #deddd7;
     border-radius: 8px;
-
-    color: #1d3b36;
     cursor: pointer;
     transition: all 0.3s ease;
 }
 
 .resultado-busqueda:hover {
     background: #f5f4f0;
-    border-color: #b49a63;
+    border-color: #a288e3;
     transform: translateX(3px);
 }
