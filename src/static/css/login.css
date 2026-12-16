@@ -165,13 +165,92 @@ body {
 }
 
 .form .input input {
+    width: 100%;
     font-size: 0.7rem;
     outline: none;
-    border: none;
     border: 1px solid var(--border-input-color);
     border-radius: 0.2rem;
     padding: 0.5rem;
+    box-sizing: border-box;
 }
+
+/* Espacio para el botón de mostrar contraseña */
+.form .input input[type="password"],
+.form .input input[type="text"] {
+    padding-right: 2.5rem;
+}
+
+.password-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-field input {
+    width: 100%;
+    padding-left: 2rem !important;
+    padding-right: 2.5rem !important;
+}
+
+.icono-candado {
+    position: absolute;
+    left: 10px;
+    color: var(--primary-color);
+    font-size: 13px;
+    pointer-events: none;
+}
+
+.password-field .toggle-password {
+    position: absolute;
+    right: 5px;
+    color: var(--primary-color);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+/* Botón personalizado */
+.form .input .toggle-password {
+    position: absolute;
+    right: 8px;
+    bottom: 5px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--primary-color);
+    cursor: pointer;
+    font-size: 14px;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+}
+
+.form .input .toggle-password:hover {
+    color: #786bcf;
+    transform: scale(1.1);
+}
+
+.form .input .toggle-password:focus-visible {
+    outline: 2px solid var(--primary-color);
+    border-radius: 6px;
+}
+
+.toggle-password i {
+    pointer-events: none;
+}
+
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+    display: none;
+}
+
+input::-webkit-credentials-auto-fill-button,
+input::-webkit-password-reveal-button {
+    display: none;
+}
+
 /*errores*/
 .error, #error {
     position: absolute;

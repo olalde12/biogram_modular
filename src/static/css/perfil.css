@@ -675,9 +675,64 @@
     box-shadow: 0 7px 18px rgba(57, 183, 243, .25);
 }
 
-/* ==========================================================
-   NOTIFICACIONES PERSONALIZADAS BIOGRAM
-   ========================================================== */
+/* Ocultar el botón nativo de mostrar contraseña */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+    display: none;
+}
+
+input::-webkit-credentials-auto-fill-button,
+input::-webkit-password-reveal-button {
+    display: none;
+}
+
+.password-input {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-input input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 42px !important;
+}
+
+.password-input > i {
+    position: absolute;
+    left: 13px;
+    color: var(--color-principal);
+    font-size: 14px;
+    pointer-events: none;
+}
+
+.password-input .toggle-password {
+    position: absolute;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    border: none;
+    background: transparent;
+    color: #9299a3;
+    cursor: pointer;
+    font-size: 15px;
+    transition: color .25s ease;
+}
+
+.password-input .toggle-password:hover {
+    color: var(--color-principal);
+}
+
+.password-input .toggle-password:focus-visible {
+    outline: 2px solid var(--color-principal);
+    border-radius: 5px;
+}
+
+.password-input .toggle-password i {
+    pointer-events: none;
+}
 
 .foro-notificaciones {
     position: fixed;

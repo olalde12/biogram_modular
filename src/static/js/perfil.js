@@ -81,6 +81,22 @@ function mostrarNotificacion(mensaje, tipo = "exito", titulo = "") {
   }, 4000);
 }
 
+// Mostrar u ocultar contraseña
+document.querySelectorAll(".toggle-password").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const input = document.getElementById(btn.dataset.target);
+    const icono = btn.querySelector("i");
+
+    if (input.type === "password") {
+      input.type = "text";
+      icono.classList.replace("fa-eye", "fa-eye-slash");
+    } else {
+      input.type = "password";
+      icono.classList.replace("fa-eye-slash", "fa-eye");
+    }
+  });
+});
+
 // Loader del foro
 function mostrarLoader() {
   const loader = document.getElementById("loader-wrapper");

@@ -32,8 +32,14 @@
                     </div>
                     <div class="input">
                         <label for="login-password">Contraseña</label>
-                        <input type="password" id="login-password" name="password" required 
-                            placeholder="Introduce tu contraseña">
+                        <div class="password-field">
+                            <i class="fa-solid fa-lock icono-candado"></i>
+                            <input type="password" id="login-password" name="password" required 
+                                placeholder="Introduce tu contraseña">
+                            <button type="button" class="toggle-password" data-target="login-password">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
                         <div id="error"></div>
                     </div>
                     <div class="reminder">
@@ -67,8 +73,14 @@
                     </div>
                     <div class="input">
                         <label for="register-password">Contraseña</label>
-                        <input type="password" id="register-password" name="password" required
-                            placeholder="Crea una contraseña">
+                        <div class="password-field">
+                            <i class="fa-solid fa-lock icono-candado"></i>
+                            <input type="password" id="register-password" name="password" required
+                                placeholder="Crea una contraseña">
+                            <button type="button" class="toggle-password" data-target="register-password">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
                         <div class="error" id="error_password_register"></div>
                     </div>
                     <div class="buttons">
