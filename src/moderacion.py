@@ -52,7 +52,7 @@ def contenido_moderado(texto: str) -> bool:
 
     # Despues consultmaos a open ai 
     try:
-        respuesta = cliente.moderations.create(model="omni-moderation-latest", input=texto)
+        respuesta = cliente.moderations.create(model="omni-moderation-latest", input=texto.lower())
         return respuesta.results[0].flagged
     except Exception:
         # No permitir publicar si falla la verificacion

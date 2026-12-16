@@ -58,3 +58,7 @@ class login(BaseModel):
     @classmethod
     def normalizar_correo(cls, value):
         return str(value).strip().lower()
+
+class CambiarPassword(BaseModel):
+    password_actual: str
+    password_nueva: str

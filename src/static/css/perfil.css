@@ -520,10 +520,272 @@
     background: #fff5f6;
 }
 
+.modal-password {
+    position: fixed;
+    inset: 0;
+    background: rgba(34, 34, 34, 0.45);
+    backdrop-filter: blur(4px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 5000;
+    padding: 20px;
+}
 
-/* =========================================================
-   RESPONSIVE - TABLET
-   ========================================================= */
+.modal-password.activo {
+    display: flex;
+}
+
+.password-contenedor {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    background: white;
+    border-radius: 22px;
+    padding: 35px;
+    box-shadow: 0 15px 45px rgba(50, 100, 140, 0.2);
+    animation: aparecerPassword 0.3s ease;
+}
+
+@keyframes aparecerPassword {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.password-cerrar {
+    position: absolute;
+    top: 17px;
+    right: 18px;
+    border: none;
+    background: transparent;
+    color: #9299a3;
+    font-size: 21px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.password-cerrar:hover {
+    color: var(--color-principal);
+    transform: rotate(90deg);
+}
+
+.password-icono {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 18px;
+    border-radius: 20px;
+    background: linear-gradient(
+        135deg,
+        var(--color-principal),
+        var(--color-secundario)
+    );
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 27px;
+}
+
+.password-contenedor h2 {
+    text-align: center;
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--texto);
+}
+
+.password-descripcion {
+    text-align: center;
+    color: #87919d;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 8px 0 25px;
+}
+
+.password-campo {
+    margin-bottom: 19px;
+}
+
+.password-campo label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #475569;
+}
+
+.password-input {
+    display: flex;
+    align-items: center;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 11px;
+    padding: 0 13px;
+    transition: .25s;
+}
+
+.password-input:focus-within {
+    border-color: var(--color-principal);
+    box-shadow: 0 0 0 3px rgba(57, 183, 243, .12);
+}
+
+.password-input > i {
+    color: var(--color-secundario);
+    font-size: 15px;
+}
+
+.password-input input {
+    width: 100%;
+    height: 48px;
+    border: none;
+    outline: none;
+    padding: 0 12px;
+    font-family: Poppins, sans-serif;
+    font-size: 12px;
+    color: var(--texto);
+    background: transparent;
+}
+
+.password-input input::placeholder {
+    color: #aab3bd;
+}
+
+.password-guardar {
+    width: 100%;
+    height: 49px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 11px;
+    background: var(--color-principal);
+    color: white;
+    font-family: Poppins, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.password-guardar:hover {
+    background: var(--color-principal-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(57, 183, 243, .25);
+}
+
+/* ==========================================================
+   NOTIFICACIONES PERSONALIZADAS BIOGRAM
+   ========================================================== */
+
+.foro-notificaciones {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 12000;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: min(360px, calc(100vw - 32px));
+    pointer-events: none;
+}
+
+.foro-notificacion {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 18px;
+    border: 1px solid #d9edf6;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 12px 35px rgba(42, 93, 117, 0.16);
+    font-family: 'Poppins', sans-serif;
+    pointer-events: auto;
+    animation: aparecerNotificacion 0.3s ease both;
+}
+
+.foro-notificacion-icono {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #e4f8f5;
+    color: #35aa98;
+    font-size: 16px;
+}
+
+.foro-notificacion-contenido {
+    flex: 1;
+    min-width: 0;
+}
+
+.foro-notificacion-contenido strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #30495c;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.foro-notificacion-contenido p {
+    margin: 0;
+    color: #758897;
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.foro-notificacion-cerrar {
+    padding: 2px;
+    border: none;
+    background: transparent;
+    color: #91a1ac;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.foro-notificacion-cerrar:hover {
+    color: #299dce;
+}
+
+.foro-notificacion.error .foro-notificacion-icono {
+    background: #fff0f2;
+    color: #d96d8e;
+}
+
+.foro-notificacion.info .foro-notificacion-icono {
+    background: #eaf7ff;
+    color: #299dce;
+}
+
+@keyframes aparecerNotificacion {
+    from {
+        opacity: 0;
+        transform: translateX(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes desaparecerNotificacion {
+    to {
+        opacity: 0;
+        transform: translateX(18px);
+    }
+}
+
+@media (max-width: 480px) {
+    .password-contenedor {
+        padding: 30px 22px;
+    }
+}
 
 @media (max-width: 800px) {
 
@@ -534,11 +796,6 @@
 
 }
 
-
-/* =========================================================
-   RESPONSIVE - CELULAR
-   ========================================================= */
-
 @media (max-width: 600px) {
 
     .perfil-pagina {
@@ -547,24 +804,15 @@
         padding: 20px 20px 45px;
     }
 
-
-    /* ---------- Regresar ---------- */
-
     .btn-regresar {
         padding: .5rem .9rem;
 
         font-size: .8rem;
     }
 
-
-    /* ---------- Encabezado ---------- */
-
     .perfil-header {
         padding-top: 28px;
     }
-
-
-    /* ---------- Avatar ---------- */
 
     .avatar {
         width: 105px;
@@ -582,26 +830,17 @@
         font-size: 12px;
     }
 
-
-    /* ---------- Nombre ---------- */
-
     .perfil-header h1 {
         margin-top: 16px;
 
         font-size: 25px;
     }
 
-
-    /* ---------- Correo ---------- */
-
     .correo-principal {
         font-size: 14px;
 
         word-break: break-word;
     }
-
-
-    /* ---------- Contenido ---------- */
 
     .perfil-contenido {
         width: 100%;
@@ -615,9 +854,6 @@
 
         margin-bottom: 20px;
     }
-
-
-    /* ---------- Modal ---------- */
 
     .modal-avatar {
         padding: 15px;
@@ -637,9 +873,6 @@
         padding-right: 25px;
     }
 
-
-    /* ---------- Avatares ---------- */
-
     .avatares-grid {
         grid-template-columns: repeat(2, 1fr);
 
@@ -651,9 +884,6 @@
         width: 95px;
         height: 95px;
     }
-
-
-    /* ---------- Opciones ---------- */
 
     .opcion-perfil {
         gap: 13px;
@@ -673,17 +903,11 @@
         font-size: 15px;
     }
 
-
     .opcion-perfil small {
         font-size: 12px;
     }
 
 }
-
-
-/* =========================================================
-   CELULARES MUY PEQUEÑOS
-   ========================================================= */
 
 @media (max-width: 380px) {
 

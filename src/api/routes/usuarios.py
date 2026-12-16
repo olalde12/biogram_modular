@@ -5,6 +5,7 @@ from src.seguridad.password import verificar_password_compatible
 from src.api.deps import get_db
 from src.crud import usuario as usuario_crud
 from src.schemas import usuarios as usuarios_schema
+from src.seguridad.password import verificar_password_compatible, hash_password
 from pydantic import EmailStr
 import re, time
 
@@ -80,6 +81,34 @@ def update_avatar(data: usuarios_schema.AvatarUpdate, request: Request, db: Sess
     db.commit()
     db.refresh(usuario)
     return usuario
+
+# Ruta para cambiar la contraseña
+@router.put("/cambiar-password")
+def cambiar_password(data: usuarios_schema.CambiarPassword, request: Request, db: Session = Depends(get_db)):
+    id_usuario = request.session.get("id_usuario")
+    if not id_usuario:
+        raise HTTPException(status_code=401, detail="No autenticado")
+    usuario = usuario_crud.get_usuario_by_id(db, id_usuario)
+    if not usuario or usuario.estado is False:
+        raise HTTPException(status_code=404, detail="Usuario no encontrado")
+    valido, _ = verificar_password_compatible(data.password_actual, usuario.contraseña)
+    if not valido:
+        raise HTTPException(status_code=400, detail="La contraseña actual es incorrecta")
+    regex = r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$'
+    if not re.match(regex, data.password_nueva):
+        raise HTTPException(
+            status_code=400,
+            detail="La contraseña debe contener 8 caracteres, mayúscula, minúscula, número y símbolo"
+        )
+    misma, _ = verificar_password_compatible(data.password_nueva, usuario.contraseña)
+    if misma:
+        raise HTTPException(
+            status_code=400,
+            detail="La nueva contraseña debe ser diferente a la actual"
+        )
+    usuario.contraseña = hash_password(data.password_nueva)
+    db.commit()
+    return {"message": "Contraseña actualizada correctamente"}
 
 # Ruta para eliminar un usuario
 @router.delete('/delete/{id_usuario}', response_model=usuarios_schema.Usuario)
